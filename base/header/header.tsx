@@ -1,8 +1,20 @@
-import Button from "@/components/ui/button";
+'use client';
+import { Button } from "@/components/ui/button";
+import { useMobile } from "@/hooks/use-mobile";
 import Image from "next/image";
 import Link from "next/link";
+import { MobileMenu } from "./mobile-menu";
 
 export default function Header() {
+    const isMobile = useMobile();
+
+    if (isMobile) {
+        return (
+            <div className="flex justify-between items-center px-10 py-4 fixed top-0 left-0 right-0 z-50 bg-transparent w-full">
+                <MobileMenu />
+            </div>
+        );
+    }
 
     return (
         <div className="flex justify-between items-center px-10 py-4 fixed top-0 left-0 right-0 z-50 bg-transparent w-full">
@@ -17,7 +29,7 @@ export default function Header() {
                 <li><Link href="/users" className="font-playfair text-sm text-white">Our Team</Link></li>
             </ul>
             <Link href="/auth/signin">
-                <Button>
+                <Button variant="outline">
                     Sign In
                 </Button>
             </Link>

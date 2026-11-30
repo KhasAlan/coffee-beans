@@ -1,0 +1,25 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../app/generated/prisma"
+}
+
+datasource db {
+  provider = "mongodb"
+  url      = env("DATABASE_URL")
+}
+
+model coffee_database {
+  id String @id @default(auto()) @map("_id") @db.ObjectId
+
+  @@map("coffee database")
+}
+
+model posts {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  body      String
+  createdAt DateTime @db.Date
+  title     String
+  updatedAt DateTime @db.Date
+}
+
+

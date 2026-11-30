@@ -1,4 +1,5 @@
-import Button from "@/components/ui/button";
+
+import { Button } from "@/components/ui/button";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -18,9 +19,9 @@ export default function HeaderHiglited() {
                 <li><Link href="/posts" className="font-playfair text-sm text-white">Posts</Link></li>
             </ul>
             <div className="flex gap-2">
-                <Button>Sign In</Button>
-                <Button>Sign out</Button>
-                <Button>Register</Button>
+                <Button variant="outline">Sign In</Button>
+                <Button variant="outline">Sign out</Button>
+                <Button variant="outline">Register</Button>
             </div>
         </div>
     );
