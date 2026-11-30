@@ -28,7 +28,7 @@ export function MobileMenu() {
       <SheetTrigger render={<Button variant="outline"><MenuIcon /></Button>} />
       <SheetContent side="left">
         <SheetHeader>
-          <SheetTitle className="font-playfair text-2xl">Menu</SheetTitle>
+          <SheetTitle className="font-playfair text-2xl">Menu Mobile</SheetTitle>
         </SheetHeader>
         <nav className="flex flex-1 flex-col gap-4 px-4">
           {links.map((link) => (

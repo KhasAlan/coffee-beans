@@ -4,14 +4,25 @@ import { useMobile } from "@/hooks/use-mobile";
 import Image from "next/image";
 import Link from "next/link";
 import { MobileMenu } from "./mobile-menu";
+import { useTablet } from "@/hooks/use-tablet";
+import { TabletMenu } from "./tablet-menu";
 
 export default function Header() {
     const isMobile = useMobile();
+    const isTablet = useTablet();
 
     if (isMobile) {
         return (
             <div className="flex justify-between items-center px-10 py-4 fixed top-0 left-0 right-0 z-50 bg-transparent w-full">
                 <MobileMenu />
+            </div>
+        );
+    }
+
+    if (isTablet) {
+        return (
+            <div className="flex justify-between items-center px-10 py-4 fixed top-0 left-0 right-0 z-50 bg-transparent w-full">
+                <TabletMenu />
             </div>
         );
     }
