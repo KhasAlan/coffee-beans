@@ -19,8 +19,8 @@ const postsApi = {
             const response = await api.get<Post>(`/posts/${id}`);
             return response.data;
         } catch (error) {
-            console.error('Failed to fetch posts', error);
-            return [];
+            console.error('Failed to fetch post', error);
+            return null;
         }
     },
 
@@ -36,13 +36,13 @@ const postsApi = {
     },
 
     //Update a post
-    updatePost: async (id: string, post: Post) => {
+    updatePost: async (id: string, post: Pick<Post, "title" | "body">) => {
         try {
             const response = await api.patch<Post>(`/posts/${id}`, post);
             return response.data;
         } catch (error) {
             console.error('Failed to update post', error);
-            return [];
+            return null;
         }
     },
 

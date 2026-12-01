@@ -1,3 +1,5 @@
+import MenuPage from "@/components/pages/menu/menu";
+
 export const metadata = {
   title: 'Coffee Shop | Menu',
   description: 'Menu Page',
@@ -6,7 +8,7 @@ export const metadata = {
 export default function Menu() {
   return (
     <div>
-      <h1>Menu</h1>
+      <MenuPage />
     </div>
   );
 }
