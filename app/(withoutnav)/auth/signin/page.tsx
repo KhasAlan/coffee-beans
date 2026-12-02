@@ -1,12 +1,8 @@
-export const metadata = {
-  title: 'Coffee Shop | Sign in',
-  description: 'SignIn Page',
-};
+
+import LoginPage from "@/components/pages/auth/login/page"
 
 export default function SignInPage() {
   return (
-    <div>
-      <h1>SignIn</h1>
-    </div>
-  );
+    <LoginPage />
+  )
 }

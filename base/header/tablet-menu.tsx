@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+
 import { Button } from "@/components/ui/button";
 import {
   Sheet,
@@ -9,6 +9,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { useDialogStore } from "@/shared/store/dialog.store";
 import { MenuIcon } from "lucide-react";
 import Link from "next/link";
 
@@ -21,10 +22,10 @@ const links = [
 ];
 
 export function TabletMenu() {
-  const [open, setOpen] = useState(false);
+  const { isOpen, open, close } = useDialogStore();
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    <Sheet open={isOpen} onOpenChange={isOpen ? close : open}>
       <SheetTrigger render={<Button variant="outline"><MenuIcon /></Button>} />
       <SheetContent side="left">
         <SheetHeader>
@@ -36,7 +37,7 @@ export function TabletMenu() {
               key={link.href}
               href={link.href}
               className="font-playfair text-lg"
-              onClick={() => setOpen(false)}
+              onClick={() => close()}
             >
               {link.label}
             </Link>
@@ -47,7 +48,7 @@ export function TabletMenu() {
             variant="outline"
             className="w-full"
             nativeButton={false}
-            render={<Link href="/auth/signin" className="w-full" onClick={() => setOpen(false)} />}
+            render={<Link href="/auth/signin" className="w-full" onClick={() => close()} />}
           >
             Sign In
           </Button>

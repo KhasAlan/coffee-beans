@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/sheet";
 import { MenuIcon } from "lucide-react";
 import Link from "next/link";
+import { useDialogStore } from "@/shared/store/dialog.store";
 
 const links = [
   { href: "/", label: "Home" },
@@ -21,10 +22,10 @@ const links = [
 ];
 
 export function MobileMenu() {
-  const [open, setOpen] = useState(false);
+  const { isOpen, open, close } = useDialogStore();
 
   return (
-    <Sheet open={open} onOpenChange={setOpen}>
+    <Sheet open={isOpen} onOpenChange={isOpen ? close : open}>
       <SheetTrigger render={<Button variant="outline"><MenuIcon /></Button>} />
       <SheetContent side="left">
         <SheetHeader>
@@ -36,7 +37,7 @@ export function MobileMenu() {
               key={link.href}
               href={link.href}
               className="font-playfair text-lg"
-              onClick={() => setOpen(false)}
+              onClick={() => close()}
             >
               {link.label}
             </Link>
@@ -47,7 +48,7 @@ export function MobileMenu() {
             variant="outline"
             className="w-full"
             nativeButton={false}
-            render={<Link href="/auth/signin" onClick={() => setOpen(false)} />}
+            render={<Link href="/auth/signin" onClick={() => close()} />}
           >
             Sign In
           </Button>

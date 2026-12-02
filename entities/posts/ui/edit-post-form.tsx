@@ -14,17 +14,18 @@ import {
 import { Field, FieldGroup } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { editPostSchema, type EditPostSchema } from "../schema/posts.schema";
 import postsApi from "../services/posts.services";
-import { Post } from "../types/posts.types";
+import { Post } from "../types/posts.types";  
 
 export function EditPostForm({ postId }: { postId: string }) {
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false);
   const [post, setPost] = useState<Post | null>(null);
 
 
@@ -38,7 +39,7 @@ export function EditPostForm({ postId }: { postId: string }) {
   });
 
   useEffect(() => {
-    if (!open) return;
+    if (!isOpen) return;
 
     let cancelled = false;
     const fetchPost = async () => {
@@ -52,18 +53,23 @@ export function EditPostForm({ postId }: { postId: string }) {
     return () => {
       cancelled = true;
     };
-  }, [open, postId, reset]);
+  }, [isOpen, postId, reset]);
 
   const handleUpdatePost = async (data: EditPostSchema) => {
-    const updated = await postsApi.updatePost(postId, data);
-    if (!updated) return;
-    setOpen(false);
-    router.refresh();
+    try {
+      const updated = await postsApi.updatePost(postId, data);
+      if (!updated) return;
+      setIsOpen(false);
+      router.refresh();
+    } catch (error) {
+      console.error(error);
+    }
+    
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
-      <DialogTrigger render={<Button variant="primary" className="flex-1">Edit</Button>} />
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
+      <DialogTrigger render={<Button variant="default" className="flex-1">Edit</Button>} />
       <DialogContent className="sm:max-w-sm">
         <form onSubmit={handleSubmit(handleUpdatePost)}>
           <DialogHeader>
@@ -84,7 +90,7 @@ export function EditPostForm({ postId }: { postId: string }) {
           </FieldGroup>
           <DialogFooter>
             <DialogClose render={<Button variant="outline" type="button">Cancel</Button>} />
-            <Button type="submit" variant="primary" disabled={!post}>Save</Button>
+            <Button type="submit" variant="default" disabled={!post}>Save</Button>
           </DialogFooter>
         </form>
       </DialogContent>

@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 
 export function proxy(request: NextRequest) {
-  const isAuth = true;
+  const isAuth = false;
   const { pathname } = request.nextUrl;
 
   if (pathname.startsWith("/admin") && !isAuth) {

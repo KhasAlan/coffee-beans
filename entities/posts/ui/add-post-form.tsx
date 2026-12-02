@@ -16,14 +16,14 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useRouter } from "next/navigation";
-import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { createPostSchema, type CreatePostSchema } from "../schema/posts.schema";
 import postsApi from "../services/posts.services";
+import { useState } from "react";
 
 export function AddPostForm() {
   const router = useRouter();
-  const [open, setOpen] = useState(false);
+const [isOpen, setIsOpen] = useState(false);
 
   // create form using zod and react-hook-form
   const { register, handleSubmit, formState: { errors } } = useForm<CreatePostSchema>({
@@ -39,17 +39,15 @@ export function AddPostForm() {
       const { title, body } = data;
       const created = await postsApi.createPost({ title, body });
       if (!created) return;
-      setOpen(false);
+      setIsOpen(false);
       router.refresh();
     } catch (error) {
       console.error(error);
     }
-
-
   };
 
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger render={<Button variant="primary">Add Post</Button>} />
       <DialogContent className="sm:max-w-sm">
         <form onSubmit={handleSubmit(handleCreatePost)}>

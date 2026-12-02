@@ -14,7 +14,7 @@ model coffee_database {
   @@map("coffee database")
 }
 
-model posts {
+model Posts {
   id        String   @id @default(auto()) @map("_id") @db.ObjectId
   body      String
   createdAt DateTime @db.Date
@@ -22,4 +22,13 @@ model posts {
   updatedAt DateTime @db.Date
 }
 
-
+model GithubUser {
+  id        String   @id @default(auto()) @map("_id") @db.ObjectId
+  githubId  String   @unique
+  login     String   @unique
+  avatarUrl String
+  htmlUrl   String
+  type      String
+  createdAt DateTime @db.Date
+  updatedAt DateTime @db.Date
+}
