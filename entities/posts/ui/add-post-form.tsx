@@ -48,7 +48,7 @@ const [isOpen, setIsOpen] = useState(false);
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogTrigger render={<Button variant="primary">Add Post</Button>} />
+      <DialogTrigger render={<Button variant="default">Add Post</Button>} />
       <DialogContent className="sm:max-w-sm">
         <form onSubmit={handleSubmit(handleCreatePost)}>
           <DialogHeader>
@@ -69,7 +69,7 @@ const [isOpen, setIsOpen] = useState(false);
           </FieldGroup>
           <DialogFooter>
             <DialogClose render={<Button variant="outline" type="button">Cancel</Button>} />
-            <Button type="submit" variant="primary">Add Post</Button>
+            <Button type="submit" variant="default">Add Post</Button>
           </DialogFooter>
         </form>
       </DialogContent>

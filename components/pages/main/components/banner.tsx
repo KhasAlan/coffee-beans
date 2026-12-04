@@ -1,5 +1,6 @@
-import { Button } from "@/components/ui/button";
 
+import Link from "next/link";
+import { Button } from "@/components/ui/button";
 
 export default function Banner() {
   return (
@@ -12,13 +13,25 @@ export default function Banner() {
         className="absolute inset-0 bg-cover bg-center"
         style={{ backgroundImage: "url('/overlay.png')" }}
       />
+
       <div className="relative z-10 px-10 text-white md:px-[10%]">
-        <p className="font-playfair text-xl md:text-2xl">We&apos;ve got your morning covered with</p>
-        <h1 className="font-script text-8xl leading-tight md:text-9xl">Coffee</h1>
-        <p className="mb-8 max-w-md font-playfair text-sm text-white/90 md:text-base">
-          It is best to start your day with a cup of coffee. Discover the best flavours coffee you will ever have. We provide the best for our customers.
+        <p className="font-playfair text-xl md:text-2xl">
+          We&apos;ve got your morning covered with
         </p>
-        <Button href="#menu">Order Now</Button>
+
+        <h1 className="font-script text-8xl leading-tight md:text-9xl">
+          Coffee
+        </h1>
+
+        <p className="mb-8 max-w-md font-playfair text-sm text-white/90 md:text-base">
+          It is best to start your day with a cup of coffee. Discover the best
+          flavours coffee you will ever have. We provide the best for our
+          customers.
+        </p>
+
+        <Link href="#menu">
+          <Button>Order Now</Button>
+        </Link>
       </div>
     </section>
   );
